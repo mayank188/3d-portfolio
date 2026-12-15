@@ -1,22 +1,22 @@
 const portfolio = {
   name: "Mayank Soam",
-  title: "Mayank Soam | Frontend & Backend Developer",
+  title: "Mayank Soam | Software Engineer",
   description:
-    "B.Tech Computer Science student building production-ready web applications, AI-powered platforms, and thoughtful digital experiences.",
+    "Computer Science undergraduate and AWS Certified Cloud Practitioner building scalable AI systems, microservices, and full-stack applications.",
   location: "Ghaziabad, Uttar Pradesh, India",
   email: "mayanksoam486@gmail.com",
   phone: "+91 7417287542",
   social: {
     linkedIn: "https://www.linkedin.com/in/mayank-soam-b68946339/",
-    github: { label: "ADD MY GITHUB URL", url: null },
+    github: { label: "GitHub", url: "https://github.com/mayank188" },
   },
   summary:
-    "B.Tech Computer Science student at KIET Ghaziabad (2028) with hands-on experience building and deploying production-ready web applications using React.js, Next.js, TypeScript, and Node.js. Experienced in developing AI-powered platforms, implementing role-based access control, and integrating OpenAI APIs. Built a GitHub analytics dashboard for recruiter evaluation and developer insights. AWS Certified Cloud Practitioner with 300+ LeetCode problems solved.",
+    "Computer Science undergraduate (Graduation 2028) with a strong foundation in Data Structures, Algorithms, Object-Oriented Design, and Cloud Architecture. AWS Certified Cloud Practitioner with hands-on engineering experience in building scalable AI systems, microservices, and full-stack platforms using Python, C++, TypeScript, and Node.js. Solved 450+ LeetCode problems with focus on space/time complexity analysis and writing robust, production-ready code.",
   about: {
     eyebrow: "01 — About",
     title: "Curiosity, shaped into code.",
     stats: [
-      { value: 300, suffix: "+", label: "LeetCode problems" },
+      { value: 450, suffix: "+", label: "LeetCode problems" },
       { value: 1, label: "Open-source PR merged (EaseMotion CSS)" },
       { value: 3, label: "Hackathon rounds qualified (IILM Noida)" },
       { value: "AWS", label: "Certified Cloud Practitioner" },
@@ -24,7 +24,7 @@ const portfolio = {
   },
   hero: {
     eyebrow: "Hello, I'm",
-    tagline: "Building AI-powered, production-ready web apps, plus the visuals around them.",
+    tagline: "Building scalable software, AI-powered systems, and thoughtful digital experiences.",
     status: {
       location: "Ghaziabad, India",
       education: "B.Tech CSE · KIET · 2028",
@@ -33,59 +33,68 @@ const portfolio = {
   },
   roles: [
     {
+      title: "Software Engineer",
+      description: "Applies algorithms, system design, and clean engineering to build reliable software.",
+      tools: ["C++", "Python", "Data Structures & Algorithms", "Object-Oriented Design"],
+    },
+    {
+      title: "AI Developer",
+      description: "Builds AI-driven microservices, LLM pipelines, and robust data workflows.",
+      tools: ["Python", "FastAPI", "Node.js", "LLM Pipelines"],
+    },
+    {
+      title: "Full-Stack Developer",
+      description: "Develops secure application experiences, APIs, and cloud-connected platforms.",
+      tools: ["React.js", "Node.js", "MongoDB", "AWS"],
+    },
+    {
       title: "Frontend Developer",
-      description: "Builds responsive interfaces and polished web experiences.",
-      tools: ["React.js", "Next.js", "TypeScript", "Tailwind CSS"],
-    },
-    {
-      title: "Backend Developer",
-      description: "Develops APIs and application logic that power web products.",
-      tools: ["Node.js", "Express.js", "MongoDB", "JWT"],
-    },
-    {
-      title: "Video Editor",
-      description: "Edits video content with pacing, continuity, and visual clarity.",
-      tools: ["Premiere Pro", "After Effects", "CapCut"],
-    },
-    {
-      title: "Graphic Designer",
-      description: "Creates clear visual systems for digital experiences.",
-      tools: ["Figma", "Photoshop", "Canva"],
+      description: "Engineers responsive, modular interfaces for modern web applications.",
+      tools: ["Next.js", "React.js", "TypeScript", "Tailwind CSS"],
     },
   ],
   experience: [
     {
+      role: "AI Developer",
+      company: "Nexvora",
+      period: "November 2025 – Present",
+      label: "CURRENT ROLE",
+      highlights: [
+        "Architecting and deploying scalable AI-driven microservices and LLM pipelines using Python, FastAPI, and Node.js backend services.",
+        "Implemented asynchronous request batching and semantic caching layers, reducing API latency by 35% and optimizing compute token costs.",
+        "Designed robust data-processing workflows with comprehensive input validation, exception handling, and automated unit testing.",
+      ],
+      tools: ["Python", "FastAPI", "Node.js", "LLM Pipelines"],
+    },
+    {
       role: "Frontend Developer Intern",
       company: "ShopsSetu",
       period: "June 2025 – August 2025",
+      label: "INTERNSHIP",
       highlights: [
-        "Developed responsive, cross-device UIs for an e-commerce platform using React.js, Next.js, TypeScript, and Tailwind CSS.",
-        "Built modular, reusable UI components integrated with REST APIs.",
-        "Collaborated using Git/GitHub workflows: branching, pull requests, and code reviews.",
+        "Engineered responsive, modular user interfaces for an e-commerce platform using Next.js, React.js, TypeScript, and Tailwind CSS.",
+        "Integrated RESTful API endpoints with optimized client-side state caching, decreasing unnecessary re-renders and improving load speeds.",
+        "Collaborated in an Agile development environment utilizing Git workflows, pull requests, and peer code reviews.",
       ],
       tools: ["React.js", "Next.js", "TypeScript", "Tailwind CSS"],
     },
   ],
   skills: [
     {
-      group: "Frontend",
-      items: ["HTML5", "CSS3", "JavaScript", "TypeScript", "React", "Next.js", "Tailwind CSS"],
+      group: "Languages",
+      items: ["C++", "Python", "Java", "JavaScript (ES6+)", "TypeScript", "SQL", "HTML5", "CSS3"],
     },
     {
-      group: "Backend",
-      items: ["Node.js", "Express.js", "JWT"],
+      group: "Core CS Fundamentals",
+      items: ["Data Structures & Algorithms", "Object-Oriented Design", "Operating Systems", "DBMS", "Big-O Complexity Analysis"],
     },
     {
-      group: "Database & Tools",
-      items: ["MongoDB", "Git", "GitHub", "Vercel", "Axios"],
+      group: "Backend & Cloud",
+      items: ["Node.js", "Express.js", "FastAPI", "RESTful APIs", "AWS", "Microservices", "MongoDB", "JWT Auth"],
     },
-    { group: "Programming", items: ["C++", "Python", "Java"] },
     {
-      group: "Concepts",
-      items: [
-        "React Hooks", "Context API", "Component-Based Architecture",
-        "AI API Integration",
-      ],
+      group: "Frontend & Tools",
+      items: ["React.js", "Next.js", "Tailwind CSS", "Git", "GitHub", "Postman", "Linux/Unix Shell", "Vercel"],
     },
   ],
   projects: [
@@ -97,53 +106,34 @@ const portfolio = {
       categories: ["Full-Stack", "AI"],
       icons: ["SiReact", "SiNodedotjs", "SiMongodb", "SiOpenai", "SiJsonwebtokens", "SiTailwindcss"],
       image: null,
-      tags: ["React.js", "Node.js", "MongoDB", "OpenAI API", "JWT", "Tailwind CSS"],
-    },
-    {
-      title: "Landing Page",
-      url: "https://landing-page-tau-seven-90.vercel.app/",
-      description: "ADD PROJECT DESCRIPTION",
-      categories: [],
-      icons: [],
-      image: null,
-      tags: ["ADD PROJECT TAGS"],
-      placeholder: true,
+      tags: ["React.js", "Node.js", "MongoDB", "OpenAI API", "JWT", "RBAC"],
     },
     {
       title: "GitHub Recruiter Dashboard",
-      url: "https://github-analyser-six.vercel.app/candidate",
+      url: "https://github-analyser-six.vercel.app/",
       description:
-        "Developer analytics dashboard with repos, stars, forks, language usage, and multi-profile comparison.",
+        "Developer analytics dashboard to query, parse, and visualize repository metrics, commit distributions, and language footprints. In-memory client-side caching and request throttling cut redundant GitHub REST API calls by 40%.",
       categories: ["Frontend"],
       icons: ["SiReact", "SiGithub", "SiTailwindcss"],
       image: null,
       tags: ["React.js", "GitHub REST API", "Recharts", "Tailwind CSS"],
     },
     {
-      title: "Movie App",
+      title: "High-Performance Media Discovery Engine",
       url: "https://movie-app-mu-kohl.vercel.app/",
       description:
-        "Movie discovery app with search, trending, and genre filters using the TMDB API.",
+        "Low-latency media discovery platform utilizing Next.js App Router, dynamic server-side routing, and client-side query debouncing.",
       categories: ["Frontend"],
       icons: ["SiNextdotjs", "SiReact", "SiTailwindcss"],
       image: null,
       tags: ["Next.js", "React.js", "TMDB API", "Tailwind CSS"],
     },
-    {
-      title: "Lunelle",
-      url: "https://lunelle-flames-test.vercel.app/",
-      description: "ADD PROJECT DESCRIPTION",
-      categories: [],
-      icons: [],
-      image: null,
-      tags: ["ADD PROJECT TAGS"],
-      placeholder: true,
-    },
   ],
   openSource: [
     {
       name: "EaseMotion CSS",
-      description: "Merged PR #37761 after maintainer review.",
+      url: "https://github.com/SAPTARSHI-coder/EaseMotion-css",
+      description: "Contributed modular, performant CSS animation utilities; merged pull request (#37761) after code review against strict quality standards.",
       status: "Merged",
     },
   ],
@@ -154,17 +144,17 @@ const portfolio = {
       url: null,
     },
     {
-      name: "Mastering Generative AI and ChatGPT",
+      name: "Mastering Generative AI and LLMs",
       issuer: "GeeksforGeeks",
       url: "https://media.geeksforgeeks.org/courses/certificates/fb05fe424b4a4093f4207eee232f90dd.pdf",
     },
     {
-      name: "C++ Essentials 1",
+      name: "C++ Essentials: Object-Oriented Programming",
       issuer: "Cisco Networking Academy",
       url: "https://www.netacad.com/courses/c-plus-plus",
     },
     {
-      name: "Web Development Fundamentals",
+      name: "Web Development & Software Engineering Fundamentals",
       issuer: "IBM SkillsBuild",
       url: null,
     },
@@ -190,9 +180,9 @@ const portfolio = {
     },
   ],
   achievements: [
-    "Solved 300+ LeetCode problems across arrays, strings, trees, recursion, and graphs",
-    "Qualified 3 rounds of IILM Noida Hack-O-Clock Hackathon, competing against 100+ teams",
-    "Active member of GDG Club (CP/DSA domain), taking part in weekly contests and peer code reviews",
+    "Solved 450+ algorithmic challenges across Trees, Graphs, DP, and Arrays with Big-O optimization",
+    "Hack-O-Clock Hackathon Finalist: advanced through 3 competitive rounds at IILM Noida against 100+ participating teams",
+    "Active GDG Club (CP/DSA Domain) member leading peer problem-solving sessions, algorithmic walkthroughs, and weekly contests",
   ],
   resume: { url: "/Mayank_Soam_Resume.pdf", placeholder: "ADD RESUME PDF TO public/Mayank_Soam_Resume.pdf" },
 };

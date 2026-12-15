@@ -277,6 +277,19 @@ window.open(destination.href, '_blank', 'noopener,noreferrer');
 })();
 </script>
 
+<script id="portfolio-webgl-performance">
+(function() {
+  const renderer = window.THREE && window.THREE.WebGLRenderer;
+  if (!renderer || renderer.prototype.__portfolioPixelRatioCapped) return;
+
+  const setPixelRatio = renderer.prototype.setPixelRatio;
+  renderer.prototype.setPixelRatio = function(pixelRatio) {
+    const cap = window.innerWidth < 768 ? 1 : 1.5;
+    return setPixelRatio.call(this, Math.min(pixelRatio, cap));
+  };
+  renderer.prototype.__portfolioPixelRatioCapped = true;
+})();
+</script>
 <script src="/landing-pages/week-2026-11-10/a61526a77c442221298119426f94d25b.js"></script>
 
 <style id="portfolio-scene-mode">

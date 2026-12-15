@@ -6,18 +6,23 @@ export default function EclipseScene() {
   const sceneRef = useRef(null);
 
   useEffect(() => {
-    const frame = sceneRef.current?.querySelector("iframe");
-    if (!frame) return undefined;
+    const scene = sceneRef.current;
+    const frame = scene?.querySelector("iframe");
+    if (!scene || !frame) return undefined;
 
     const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
+    const pointerInput = window.matchMedia("(hover: hover) and (pointer: fine)");
     let frameRequest = 0;
+    let pointerFrameRequest = 0;
+    let pendingPointer = null;
     let lastPaused = null;
+    let isVisible = true;
 
     const syncScene = () => {
       frameRequest = 0;
       const maxScroll = document.documentElement.scrollHeight - window.innerHeight;
       const progress = maxScroll > 0 ? window.scrollY / maxScroll : 0;
-      const paused = reducedMotion.matches || document.hidden;
+      const paused = reducedMotion.matches || document.hidden || !isVisible;
 
       frame.contentWindow?.postMessage(
         { type: "portfolio-scene-scroll", progress },
@@ -32,6 +37,35 @@ export default function EclipseScene() {
       }
     };
 
+    const handlePointerMove = (event) => {
+      if (reducedMotion.matches || !pointerInput.matches) return;
+      pendingPointer = { x: event.clientX, y: event.clientY };
+      if (pointerFrameRequest) return;
+      pointerFrameRequest = window.requestAnimationFrame(() => {
+        pointerFrameRequest = 0;
+        if (!pendingPointer || reducedMotion.matches || !pointerInput.matches) return;
+        const offsetX = (pendingPointer.x / window.innerWidth - 0.5) * 8;
+        const offsetY = (pendingPointer.y / window.innerHeight - 0.5) * 8;
+        scene.style.setProperty("--parallax-x", `${offsetX.toFixed(1)}px`);
+        scene.style.setProperty("--parallax-y", `${offsetY.toFixed(1)}px`);
+      });
+    };
+
+    const resetParallax = () => {
+      pendingPointer = null;
+      if (pointerFrameRequest) {
+        window.cancelAnimationFrame(pointerFrameRequest);
+        pointerFrameRequest = 0;
+      }
+      scene.style.removeProperty("--parallax-x");
+      scene.style.removeProperty("--parallax-y");
+    };
+
+    const handleMotionPreferenceChange = () => {
+      if (reducedMotion.matches) resetParallax();
+      scheduleSync();
+    };
+
     const scheduleSync = () => {
       if (!frameRequest) frameRequest = window.requestAnimationFrame(syncScene);
     };
@@ -40,29 +74,45 @@ export default function EclipseScene() {
       lastPaused = null;
       scheduleSync();
     };
+    const visibilityObserver = "IntersectionObserver" in window
+      ? new IntersectionObserver(([entry]) => {
+          isVisible = entry.isIntersecting && entry.intersectionRatio > 0;
+          scheduleSync();
+        }, { threshold: 0 })
+      : null;
 
     frame.addEventListener("load", handleFrameLoad);
+    visibilityObserver?.observe(scene);
     window.addEventListener("scroll", scheduleSync, { passive: true });
     window.addEventListener("resize", scheduleSync);
     document.addEventListener("visibilitychange", scheduleSync);
+    if (pointerInput.matches) {
+      window.addEventListener("pointermove", handlePointerMove, { passive: true });
+      window.addEventListener("pointerleave", resetParallax);
+    }
     if (reducedMotion.addEventListener) {
-      reducedMotion.addEventListener("change", scheduleSync);
+      reducedMotion.addEventListener("change", handleMotionPreferenceChange);
     } else {
-      reducedMotion.addListener(scheduleSync);
+      reducedMotion.addListener(handleMotionPreferenceChange);
     }
     scheduleSync();
 
     return () => {
       frame.removeEventListener("load", handleFrameLoad);
+      visibilityObserver?.disconnect();
       window.removeEventListener("scroll", scheduleSync);
       window.removeEventListener("resize", scheduleSync);
       document.removeEventListener("visibilitychange", scheduleSync);
+      window.removeEventListener("pointermove", handlePointerMove);
+      window.removeEventListener("pointerleave", resetParallax);
       if (reducedMotion.removeEventListener) {
-        reducedMotion.removeEventListener("change", scheduleSync);
+        reducedMotion.removeEventListener("change", handleMotionPreferenceChange);
       } else {
-        reducedMotion.removeListener(scheduleSync);
+        reducedMotion.removeListener(handleMotionPreferenceChange);
       }
       if (frameRequest) window.cancelAnimationFrame(frameRequest);
+      if (pointerFrameRequest) window.cancelAnimationFrame(pointerFrameRequest);
+      resetParallax();
     };
   }, []);
 
